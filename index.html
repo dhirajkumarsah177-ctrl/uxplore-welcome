@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f5ff">
+<title>Welcome to UXplore</title>
+<style>
+:root{--purple:#6424ee;--deep:#171044;--muted:#71669a;--pale:#eee5ff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--deep)}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#fff 0,#fff 44%,#f5efff 100%);overflow-x:hidden}
+main{position:relative;isolation:isolate;min-height:100vh;max-width:900px;margin:auto;padding:24px 22px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.blob{position:absolute;z-index:-1;pointer-events:none}
+.blob.top{width:330px;height:230px;right:-120px;top:-110px;background:linear-gradient(135deg,#d9c1ff,#8c4cf6);border-radius:0 0 0 70%}
+.blob.bottom{width:260px;height:190px;left:-125px;bottom:95px;background:#d8c2ff;border-radius:0 90% 0 0}
+.blob.corner{width:230px;height:160px;right:-120px;bottom:-70px;background:linear-gradient(135deg,#c4a0ff,#8e4cf4);border-radius:80% 0 0 0}
+.status{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;padding:2px 4px;color:#16103f}
+.brand{margin-top:20px;display:flex;flex-direction:column;align-items:center}
+.logo{width:76px;height:76px;border-radius:25px;background:linear-gradient(145deg,#7b35ff,#4d12d8);display:grid;place-items:center;color:white;font-size:47px;font-weight:900;box-shadow:0 12px 28px #6b32e744;position:relative}
+.logo:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#ffcb4b;right:-5px;top:-5px}
+.brand h1{font-size:clamp(35px,7vw,52px);letter-spacing:-2px;margin:10px 0 2px;font-weight:850}
+.tagline{font-size:15px;letter-spacing:4px;color:#51447d;font-weight:800}
+.hero{position:relative;width:min(100%,550px);height:clamp(260px,42vh,390px);display:flex;align-items:center;justify-content:center;margin:12px auto 0}
+.orbit{position:absolute;width:88%;height:48%;border:3px solid #a47aff;border-radius:50%;transform:rotate(-7deg);top:38%;left:6%;opacity:.9}
+.student{position:relative;z-index:2;width:205px;height:220px;border-radius:100px 100px 45px 45px;background:linear-gradient(145deg,#a77bff,#6424ee);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 35px #5b20d533}
+.student .face{position:absolute;top:22px;width:105px;height:112px;border-radius:48% 48% 45% 45%;background:#f4b68d;border:5px solid #2b174d;box-shadow:inset 0 -8px #e99d79}
+.hair{position:absolute;top:13px;width:112px;height:48px;border-radius:55% 55% 25% 25%;background:#29183e;z-index:3}
+.eye{position:absolute;top:73px;width:8px;height:10px;border-radius:50%;background:#20143a;z-index:4}
+.eye.left{left:69px}.eye.right{right:69px}
+.smile{position:absolute;top:101px;width:27px;height:12px;border-bottom:3px solid #9d4050;border-radius:0 0 50% 50%;z-index:4}
+.laptop{position:absolute;z-index:5;bottom:31px;width:185px;height:108px;border-radius:12px 12px 5px 5px;background:linear-gradient(145deg,#77708f,#29223f);border:5px solid #b9b0d4;display:grid;place-items:center;color:white;font-size:38px;font-weight:900;box-shadow:0 12px 18px #24134a55}
+.laptop:after{content:"";position:absolute;width:210px;height:9px;bottom:-13px;border-radius:0 0 14px 14px;background:#b7afd1}
+.float{position:absolute;z-index:4;width:78px;height:78px;background:#fff;border:1px solid #eee5ff;border-radius:22px;display:grid;place-items:center;color:var(--purple);font-size:38px;font-weight:900;box-shadow:0 12px 24px #6c39c522;transform:rotate(-9deg)}
+.float.one{left:7%;top:28%}.float.two{right:8%;top:38%;transform:rotate(10deg)}.float.three{right:5%;bottom:10%;font-size:30px}
+.bulb{position:absolute;right:24%;top:7%;font-size:62px;filter:drop-shadow(0 8px 10px #ffc94c66)}
+.plant{position:absolute;left:12%;bottom:5%;font-size:68px}
+.books{position:absolute;right:18%;bottom:1%;font-size:44px}
+.spark{position:absolute;color:#7533ed;font-size:32px}.s1{left:8%;top:10%}.s2{right:8%;bottom:25%}
+.intro{margin-top:0;max-width:680px}
+.intro h2{font-size:clamp(39px,8vw,64px);line-height:.98;letter-spacing:-2.5px;margin:4px 0 16px;font-weight:900}
+.intro h2 span{display:block;color:var(--purple)}
+.intro p{font-size:clamp(16px,3vw,21px);line-height:1.45;color:var(--muted);font-weight:600;margin:0 auto 24px;max-width:500px}
+.actions{width:min(100%,560px);display:grid;gap:13px}
+.btn{min-height:60px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:13px;text-decoration:none;font-size:17px;font-weight:750;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px #5d25df22}
+.primary{background:linear-gradient(100deg,#7029f4,#5115dc);color:white;box-shadow:0 10px 25px #6424ee33}
+.secondary{border:2px solid var(--purple);color:var(--deep);background:#ffffffbd}
+.guest{background:#e7d9ff;color:#3e1c9d}
+.google{width:30px;height:30px;border-radius:50%;background:white;color:#4285f4;display:grid;place-items:center;font-size:21px;font-weight:900}
+.mail{font-size:24px}
+footer{margin-top:20px;color:#65558f;font-weight:650;font-size:15px;padding-bottom:8px}
+.home-indicator{width:120px;height:5px;border-radius:10px;background:#15121d;margin-top:14px}
+@media(min-width:700px){main{justify-content:center;padding-top:22px}.hero{height:340px}.brand{margin-top:12px}.intro h2{margin-top:0}}
+@media(max-width:390px){main{padding-left:16px;padding-right:16px}.hero{height:250px}.student{transform:scale(.85)}.float{width:62px;height:62px;font-size:30px}.bulb{font-size:48px}.plant{font-size:52px}.books{font-size:34px}.btn{min-height:54px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="blob top"></div><div class="blob bottom"></div><div class="blob corner"></div>
+  <div class="status"><span>12:30</span><span>●●●　◉　▰ 85%</span></div>
+  <header class="brand">
+    <div class="logo" aria-label="UXplore logo">U</div>
+    <h1>UXplore</h1>
+    <div class="tagline">DESIGN · LEARN · GROW</div>
+  </header>
+  <section class="hero" aria-label="Illustration of a student learning design and coding">
+    <div class="orbit"></div><span class="spark s1">✦</span><span class="spark s2">✦</span>
+    <div class="float one">✳</div><div class="float two">✎</div><div class="float three">&lt;/&gt;</div>
+    <div class="bulb">💡</div><div class="plant">🌿</div><div class="books">📚</div>
+    <div class="student"><div class="hair"></div><div class="face"></div><div class="eye left"></div><div class="eye right"></div><div class="smile"></div><div class="laptop">U</div></div>
+  </section>
+  <section class="intro">
+    <h2>Welcome to <span>UXplore</span></h2>
+    <p>Your journey into design starts here 🚀</p>
+  </section>
+  <nav class="actions" aria-label="Welcome options">
+    <a class="btn primary" href="mailto:uxplore.club@gmail.com?subject=UXplore%20Welcome"><span class="google">G</span> Continue with Google</a>
+    <a class="btn secondary" href="mailto:uxplore.club@gmail.com?subject=UXplore%20Enquiry"><span class="mail">✉</span> Sign in with Email</a>
+    <a class="btn guest" href="#welcome"><span>●</span> Explore as Guest</a>
+  </nav>
+  <footer id="welcome">Made with ❤️ by UXplore Club</footer>
+  <div class="home-indicator"></div>
+</main>
+</body>
+</html>
